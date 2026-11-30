@@ -1,0 +1,67 @@
+<aside class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="sidebar" aria-label="Main navigation">
+  <div class="offcanvas-body">
+    {% include "partials/_logo.html" %}
+
+    <div class="nav-section">Workspace</div>
+    <nav class="d-grid gap-1">
+      <a class="side-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'screening:dashboard' %}">
+        <i class="bi bi-grid-1x2-fill"></i> Dashboard
+      </a>
+      {% if perms.patients.view_patient %}
+      <a class="side-link {% if request.resolver_match.app_name == 'patients' and request.resolver_match.url_name != 'add' %}active{% endif %}" href="{% url 'patients:list' %}">
+        <i class="bi bi-people-fill"></i> Patients
+      </a>
+      {% endif %}
+      {% if perms.patients.add_patient %}
+      <a class="side-link {% if request.resolver_match.url_name == 'add' %}active{% endif %}" href="{% url 'patients:add' %}">
+        <i class="bi bi-person-plus-fill"></i> Register patient
+      </a>
+      {% endif %}
+      {% if perms.screening.add_review %}
+      <a class="side-link {% if 'review' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'screening:review_queue' %}">
+        <i class="bi bi-clipboard2-pulse-fill"></i> Review queue
+      </a>
+      {% endif %}
+    </nav>
+
+    <div class="nav-section">Learn</div>
+    <nav class="d-grid gap-1">
+      <a class="side-link {% if request.resolver_match.url_name == 'how_it_works' %}active{% endif %}" href="{% url 'pages:how_it_works' %}">
+        <i class="bi bi-lightbulb-fill"></i> How the AI explains
+      </a>
+      {% if perms.auth.add_user %}
+      <a class="side-link {% if request.resolver_match.url_name == 'register' %}active{% endif %}" href="{% url 'accounts:register' %}">
+        <i class="bi bi-person-badge-fill"></i> Add staff account
+      </a>
+      <a class="side-link" href="{% url 'admin:index' %}"><i class="bi bi-gear-fill"></i> Admin</a>
+      {% endif %}
+    </nav>
+
+    <div class="nav-section">Working in</div>
+    <form class="side-card" method="post" action="{% url 'accounts:set_village' %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <select name="village" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="Current village">
+        <option value="">All villages</option>
+        {% for v in villages %}
+          <option value="{{ v.pk }}" {% if v.pk == session_village_id %}selected{% endif %}>{{ v.name }}</option>
+        {% endfor %}
+      </select>
+      <div class="small mt-2" style="color:var(--muted)"><i class="bi bi-geo-alt"></i> Remembered for this session</div>
+    </form>
+
+    <div class="user-chip">
+      <span class="avatar">{{ user.first_name|default:user.username|slice:":1"|upper }}</span>
+      <div class="flex-grow-1 lh-sm">
+        <div class="fw-bold">{{ user.first_name|default:user.username }}</div>
+        <small style="color:var(--muted)">{{ role_label }}</small>
+      </div>
+      <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button class="icon-btn" title="Sign out" aria-label="Sign out">
+          <i class="bi bi-box-arrow-right"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</aside>

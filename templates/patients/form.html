@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div><h1>{{ title }}</h1><p>Consent must be confirmed before a patient can be registered.</p></div>
+</div>
+<div class="surface surface-pad" style="max-width:720px">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="row">
+      <div class="col-md-8">{% include "partials/_field.html" with field=form.name %}</div>
+      <div class="col-md-4">{% include "partials/_field.html" with field=form.sex %}</div>
+      <div class="col-md-6">{% include "partials/_field.html" with field=form.age %}</div>
+      <div class="col-md-6">{% include "partials/_field.html" with field=form.diabetes_years %}</div>
+      <div class="col-md-6">{% include "partials/_field.html" with field=form.phone %}</div>
+      <div class="col-md-6">{% include "partials/_field.html" with field=form.village %}</div>
+    </div>
+    <hr>
+    {% include "partials/_field.html" with field=form.consent_given %}
+    <div class="d-flex gap-2 mt-3">
+      <button class="btn btn-brand" type="submit"><i class="bi bi-check2-circle me-1"></i> Save</button>
+      <a class="btn btn-soft" href="{% if patient %}{{ patient.get_absolute_url }}{% else %}{% url 'patients:list' %}{% endif %}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

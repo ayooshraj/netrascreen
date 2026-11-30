@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}New screening{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div><h1>New screening</h1><p>For <a class="row-link" href="{{ patient.get_absolute_url }}">{{ patient.name }}</a> · {{ patient.village.name }}</p></div>
+</div>
+
+<div class="surface surface-pad" style="max-width:720px">
+  <form method="post" enctype="multipart/form-data" id="upload-form" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    {% include "partials/_field.html" with field=form.eye %}
+
+    <label class="form-label" for="id_image">{{ form.image.label }}</label>
+    <div class="dropzone" id="dropzone">
+      <i class="bi bi-cloud-arrow-up-fill"></i>
+      <p class="mb-2 mt-2 fw-semibold" data-label>Tap to take a photo, or drop a file here</p>
+      <p class="helptext mb-3">JPEG or PNG, up to 8 MB. Centre the optic disc and avoid blur.</p>
+      {{ form.image }}
+    </div>
+    {% for error in form.image.errors %}<div class="field-error"><i class="bi bi-exclamation-circle"></i> {{ error }}</div>{% endfor %}
+    <img id="preview" class="preview d-none" alt="Selected retinal photo preview">
+
+    <div class="d-flex gap-2 mt-4">
+      <button class="btn btn-brand" type="submit"><i class="bi bi-cpu-fill me-1"></i> Analyse image</button>
+      <a class="btn btn-soft" href="{{ patient.get_absolute_url }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

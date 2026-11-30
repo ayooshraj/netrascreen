@@ -1,0 +1,111 @@
+{% extends "site.html" %}
+{% block title %}Retinal screening for primary health centres{% endblock %}
+
+{% block content %}
+<section class="wrap hero2">
+  <div>
+    <span class="kicker">Diabetic retinopathy screening</span>
+    <h1 class="display">See the risk <em>before</em> sight is lost.</h1>
+    <p class="lede mt-4">NetraScreen helps health workers grade a retinal photo near the patient's home, shows what influenced the result, and sends referable cases to an eye doctor.</p>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      {% if user.is_authenticated %}
+        <a class="btn btn-brand btn-xl" href="{% url 'screening:dashboard' %}">Open dashboard <i class="bi bi-arrow-right"></i></a>
+      {% else %}
+        <a class="btn btn-brand btn-xl" href="{% url 'pages:request_access' %}">Request access <i class="bi bi-arrow-right"></i></a>
+      {% endif %}
+      <a class="btn btn-soft btn-xl" href="{% url 'pages:how_it_works' %}">See how it works</a>
+    </div>
+    <div class="hero-notes">
+      <span><i class="bi bi-check2-circle"></i> Consent recorded first</span>
+      <span><i class="bi bi-check2-circle"></i> Doctor confirms referrals</span>
+      <span><i class="bi bi-check2-circle"></i> Works on a phone</span>
+    </div>
+  </div>
+
+  <div class="scope" role="img" aria-label="Illustration of a retina being scanned, with an example result card">
+    <span class="tag-illu">Illustration</span>
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <defs>
+        <radialGradient id="eye" cx="42%" cy="40%" r="62%"><stop offset="0" stop-color="#ffb06b"/><stop offset=".5" stop-color="#e2602c"/><stop offset="1" stop-color="#561709"/></radialGradient>
+        <radialGradient id="hot"><stop offset="0" stop-color="#d6f36b" stop-opacity=".95"/><stop offset="1" stop-color="#d6f36b" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="200" cy="200" r="200" fill="url(#eye)"/>
+      <g fill="none" stroke="#7a1d0c" stroke-linecap="round" opacity=".75">
+        <path d="M285 190C250 130 190 105 90 110" stroke-width="6"/><path d="M285 196C240 250 175 290 85 285" stroke-width="6"/>
+        <path d="M290 185C305 120 280 75 230 35" stroke-width="5"/><path d="M290 205C310 270 290 325 245 370" stroke-width="5"/>
+        <path d="M215 125C200 160 165 165 130 150M190 275C185 240 150 225 115 235M300 190C335 175 360 140 385 135M300 202C340 215 355 255 385 265" stroke-width="3"/>
+      </g>
+      <circle cx="290" cy="196" r="30" fill="#ffe3a3"/>
+      <circle cx="145" cy="245" r="52" fill="url(#hot)"/><circle cx="180" cy="115" r="34" fill="url(#hot)"/>
+      <g fill="#ffe9ad"><circle cx="132" cy="238" r="4"/><circle cx="148" cy="252" r="3"/><circle cx="158" cy="236" r="2.5"/><circle cx="178" cy="114" r="3"/></g>
+    </svg>
+    <div class="scan" aria-hidden="true"></div>
+    <div class="float-card">
+      <div>
+        <span class="pill pill-red"><i class="bi bi-hospital-fill"></i> Refer</span>
+        <div class="fw-bold mt-2">Grade 2 · Moderate</div>
+      </div>
+      <div class="text-end">
+        <div class="votes justify-content-end"><b></b><b></b><b></b><b></b><b class="off"></b></div>
+        <div class="muted small mt-2">4 of 5 models agree</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="audience"><div class="wrap"><span>Built for</span><span>Health workers</span><span>Screening camps</span><span>Primary health centres</span><span>Ophthalmologists</span></div></div>
+
+<section class="wrap band">
+  <span class="kicker">The workflow</span>
+  <h2 class="display">From village visit <br class="d-none d-md-block">to a doctor's decision.</h2>
+  <div class="flow">
+    <article><div class="n">01</div><h3>Register</h3><p>Add the patient once, with consent. The village you are working in is remembered.</p></article>
+    <article><div class="n">02</div><h3>Photograph</h3><p>Upload a retinal photo for each eye from a phone or a handheld fundus camera.</p></article>
+    <article><div class="n">03</div><h3>Understand</h3><p>Get a 0 to 4 grade, plain advice and a map of what the model is sensitive to.</p></article>
+    <article><div class="n">04</div><h3>Confirm</h3><p>Referable cases queue for an eye doctor, who agrees with or changes the grade.</p></article>
+  </div>
+</section>
+
+<section class="wrap pb-5">
+  <span class="kicker">The product</span>
+  <h2 class="display">Careful by design.</h2>
+  <div class="bento">
+    <article class="tile wide pine"><i class="bi bi-layers-half"></i><div><h3>Explanations you can question</h3><p>Slide between the photo and the sensitivity map. We say plainly that the map is a clue, not proof.</p></div></article>
+    <article class="tile wide lime"><i class="bi bi-clipboard2-check"></i><div><h3>A doctor in the loop</h3><p>The AI suggests. A reviewer decides, and any change to the grade is recorded with notes.</p></div></article>
+    <article class="tile"><i class="bi bi-person-lock"></i><div><h3>Role-based access</h3><p>Health workers register and screen. Doctors review.</p></div></article>
+    <article class="tile coral"><i class="bi bi-people"></i><div><h3>Five models vote</h3><p>You see how many agree, so doubtful results stand out.</p></div></article>
+    <article class="tile"><i class="bi bi-type"></i><div><h3>Readable anywhere</h3><p>Large text, high-contrast status colours and a phone-first layout.</p></div></article>
+  </div>
+</section>
+
+<section class="dark-band band mt-5">
+  <div class="wrap">
+    <span class="kicker">Evidence</span>
+    <h2 class="display">Strong at flagging. <br class="d-none d-md-block">Modest at exact grading.</h2>
+    <div class="figures">
+      <div class="figure-big"><strong>20/21</strong>referable cases caught</div>
+      <div class="figure-big"><strong>8/8</strong>healthy eyes graded healthy</div>
+      <div class="figure-big"><strong>59%</strong>exact grade matched</div>
+    </div>
+    <p><small>Our own check on 37 public APTOS 2019 photos. Small sample that may overlap the model's training data. This is not clinical validation.</small></p>
+    <a class="btn btn-lime btn-xl mt-2" href="{% url 'pages:evidence' %}">Read the full evidence</a>
+  </div>
+</section>
+
+<section class="wrap band split faq">
+  <div><span class="kicker">Questions</span><h2 class="display">Before you trust it.</h2></div>
+  <div class="accordion accordion-flush" id="faq">
+    <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q1">Is this a diagnosis?</button></h3><div id="q1" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">No. It is a prototype screening aid that suggests who should see a doctor.</div></div></div>
+    <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2">What does the coloured map mean?</button></h3><div id="q2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">We hide patches of the photo and measure how much the score falls. Warm areas matter most to the model. They are not a map of disease.</div></div></div>
+    <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3">Who can see patient records?</button></h3><div id="q3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Only signed-in staff whose role allows it. Accounts are created by an administrator.</div></div></div>
+    <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4">How do I get an account?</button></h3><div id="q4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Send an access request. An administrator reviews it and creates your account.</div></div></div>
+  </div>
+</section>
+
+<section class="wrap pb-5">
+  <div class="cta">
+    <h2 class="display mb-0">Bring screening <br>closer to home.</h2>
+    <a class="btn btn-brand btn-xl" href="{% url 'pages:request_access' %}">Request access <i class="bi bi-arrow-right"></i></a>
+  </div>
+</section>
+{% endblock %}

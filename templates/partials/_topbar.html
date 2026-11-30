@@ -1,0 +1,14 @@
+<header class="topbar">
+  <button class="icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open menu">
+    <i class="bi bi-list fs-5"></i>
+  </button>
+  <div class="d-lg-none">{% include "partials/_logo.html" %}</div>
+  <div class="crumb d-none d-lg-block">
+    <i class="bi bi-geo-alt"></i> {{ request.session.village_name|default:"All villages" }}
+    <span class="sep">/</span> {{ role_label }}
+  </div>
+  <div class="ms-auto d-flex align-items-center gap-2">
+    {% include "partials/_prefs.html" %}
+    {% if perms.patients.add_patient %}<a class="btn btn-brand btn-sm d-none d-md-inline-block" href="{% url 'patients:add' %}"><i class="bi bi-plus-lg"></i> New patient</a>{% endif %}
+  </div>
+</header>

@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug NetraScreen (needs Python extension)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/manage.py",
+      "args": ["runserver", "8431", "--noreload"],
+      "django": true,
+      "justMyCode": true
+    }
+  ]
+}

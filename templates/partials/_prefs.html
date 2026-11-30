@@ -1,0 +1,10 @@
+<form method="post" action="{% url 'accounts:set_text_size' %}" class="m-0">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  {% if text_size == 'large' %}
+    <button class="icon-btn" name="size" value="normal" title="Normal text size" aria-label="Use normal text size"><i class="bi bi-fonts"></i></button>
+  {% else %}
+    <button class="icon-btn" name="size" value="large" title="Larger text" aria-label="Use larger text"><i class="bi bi-type"></i></button>
+  {% endif %}
+</form>
+<button class="icon-btn" type="button" data-theme-toggle title="Switch light/dark" aria-label="Toggle dark mode"><i class="bi bi-circle-half"></i></button>

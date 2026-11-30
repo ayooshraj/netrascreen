@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Patients{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div><h1>Patients</h1><p>{{ page.paginator.count }} registered</p></div>
+  {% if perms.patients.add_patient %}
+    <a class="btn btn-brand" href="{% url 'patients:add' %}"><i class="bi bi-person-plus-fill me-1"></i> Register patient</a>
+  {% endif %}
+</div>
+
+<form class="surface surface-pad mb-4" method="get">
+  <div class="row g-3 align-items-end">
+    <div class="col-md-6">
+      <label class="form-label" for="q">Search by name or phone</label>
+      <input class="form-control" id="q" name="q" value="{{ q }}" placeholder="e.g. Kamla">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="village">Village</label>
+      <select class="form-select" id="village" name="village">
+        <option value="">All villages</option>
+        {% for v in village_options %}<option value="{{ v.pk }}" {% if village == v.pk|stringformat:"s" %}selected{% endif %}>{{ v.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2 d-grid"><button class="btn btn-soft" type="submit"><i class="bi bi-search me-1"></i> Filter</button></div>
+  </div>
+</form>
+
+<div class="surface overflow-hidden">
+  {% if page.object_list %}
+  <div class="table-responsive">
+    <table class="table-modern">
+      <thead><tr><th>Patient</th><th>Age / sex</th><th class="d-none d-sm-table-cell">Village</th><th class="d-none d-md-table-cell">Diabetes</th><th>Latest result</th></tr></thead>
+      <tbody>
+        {% for p in page.object_list %}
+        <tr>
+          <td><a class="row-link" href="{{ p.get_absolute_url }}">{{ p.name }}</a><div class="muted small d-sm-none">{{ p.village.name }}</div></td>
+          <td>{{ p.age }} · {{ p.get_sex_display }}</td>
+          <td class="d-none d-sm-table-cell">{{ p.village.name }}</td>
+          <td class="d-none d-md-table-cell">{{ p.diabetes_years }} yr</td>
+          <td>
+            {% with pred=p.latest_prediction %}
+              {% if pred %}<a href="{{ pred.screening.get_absolute_url }}">{% include "partials/_risk_pill.html" %}</a>
+              {% else %}<span class="pill pill-muted">Not screened</span>{% endif %}
+            {% endwith %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="empty"><i class="bi bi-search"></i>No patients match your search.</div>
+  {% endif %}
+</div>
+
+{% if page.has_other_pages %}
+<nav class="mt-4 d-flex justify-content-center" aria-label="Pages">
+  <ul class="pagination mb-0">
+    {% if page.has_previous %}<li class="page-item"><a class="page-link" href="?{{ querystring }}&page={{ page.previous_page_number }}">Previous</a></li>{% endif %}
+    <li class="page-item active"><span class="page-link">{{ page.number }} / {{ page.paginator.num_pages }}</span></li>
+    {% if page.has_next %}<li class="page-item"><a class="page-link" href="?{{ querystring }}&page={{ page.next_page_number }}">Next</a></li>{% endif %}
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}

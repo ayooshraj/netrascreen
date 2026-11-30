@@ -1,0 +1,42 @@
+{% extends "site.html" %}
+{% block title %}How it works{% endblock %}
+
+{% block content %}
+<section class="wrap page-hero">
+  <span class="kicker">How it works</span>
+  <h1 class="display">How the AI <em>explains</em> itself.</h1>
+  <p class="lede mt-4">A plain-language guide for health workers, patients and examiners.</p>
+</section>
+
+<section class="wrap pb-5">
+  <div class="rows">
+    <div><h3>1. Photograph the retina</h3><p>One photo per eye. Consent is recorded first.</p></div>
+    <div><h3>2. The model grades it 0 to 4</h3><p>0 No DR, 1 Mild, 2 Moderate, 3 Severe, 4 Proliferative. Grade 2 and above is treated as referable.</p></div>
+    <div><h3>3. A map shows what the model is sensitive to</h3><p>We hide small patches of the photo one by one and see how much the score falls. Warm areas matter most to the model (a technique called occlusion sensitivity).</p></div>
+    <div><h3>4. A doctor confirms</h3><p>Referable cases enter a review queue where an ophthalmologist agrees or overrides the grade.</p></div>
+  </div>
+</section>
+
+<section class="wrap band split">
+  <div><span class="kicker">Honest limits</span><h2 class="display">What it can't do.</h2></div>
+  <div class="rows">
+    <div><h3>Not a diagnosis</h3><p>This is a prototype screening aid, not a medical device.</p></div>
+    <div><h3>The map is a clue</h3><p>It shows what the model is sensitive to, not where the disease is. It can be faint when disease is widespread.</p></div>
+    <div><h3>Agreement</h3><p>Five models vote on every photo. "Agreement" is how many give the same grade.</p></div>
+    <div><h3>Referral beats grade</h3><p>The referral flag is more reliable than the exact grade. In our test, mild cases were often graded as moderate.</p></div>
+    <div><h3>Photo quality</h3><p>Camera type, blur and lighting change the result. Poor photos should be retaken.</p></div>
+  </div>
+</section>
+
+<section class="wrap pb-5 split faq">
+  <div><span class="kicker">For examiners</span><h2 class="display">Django concepts used.</h2></div>
+  <div class="accordion accordion-flush" id="concepts">
+    {% for unit, title, body in concepts %}
+    <div class="accordion-item">
+      <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#c{{ forloop.counter }}">{{ unit }} · {{ title }}</button></h3>
+      <div id="c{{ forloop.counter }}" class="accordion-collapse collapse" data-bs-parent="#concepts"><div class="accordion-body">{{ body }}</div></div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

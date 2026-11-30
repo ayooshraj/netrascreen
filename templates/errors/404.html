@@ -1,0 +1,10 @@
+{% extends "site.html" %}
+{% block title %}Page not found{% endblock %}
+{% block content %}
+<div class="auth-wrap"><div class="text-center">
+  <div class="error-art">404</div>
+  <h1 class="h3 mt-3">We couldn't find that page</h1>
+  <p class="muted">The link may be old, or the record may have been removed.</p>
+  <a class="btn btn-brand" href="{% url 'pages:home' %}"><i class="bi bi-house me-1"></i> Back to home</a>
+</div></div>
+{% endblock %}

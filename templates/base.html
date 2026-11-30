@@ -1,0 +1,37 @@
+{% load static %}<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}NetraScreen{% endblock %} · NetraScreen</title>
+  <meta name="description" content="{% block description %}Explainable AI screening for diabetic retinopathy in rural India.{% endblock %}">
+  <link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
+  <link href="{% static 'vendor/fonts/fonts.css' %}?v=3" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/app.css' %}?v=3" rel="stylesheet">
+  <link href="{% static 'css/site.css' %}?v=3" rel="stylesheet">
+  <script>
+    try { document.documentElement.setAttribute("data-bs-theme", localStorage.getItem("theme") || "light"); } catch (e) {}
+  </script>
+</head>
+<body class="{% if text_size == 'large' %}text-large{% endif %}">
+{% block body %}
+<div class="shell with-sidebar">
+  {% include "partials/_sidebar.html" %}
+  <div class="shell-body">
+    {% include "partials/_topbar.html" %}
+    <main class="page">
+      {% include "partials/_messages.html" %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+      <i class="bi bi-shield-check"></i> Prototype screening aid, not a medical diagnosis. A doctor must confirm every referral.
+    </footer>
+  </div>
+</div>
+{% endblock %}
+<script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

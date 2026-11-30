@@ -1,0 +1,29 @@
+{% extends "site.html" %}
+{% block title %}Product{% endblock %}
+
+{% block content %}
+<section class="wrap page-hero">
+  <span class="kicker">Product</span>
+  <h1 class="display">One workspace, <em>two</em> roles.</h1>
+  <p class="lede mt-4">The same record moves from the health worker who takes the photo to the doctor who confirms the referral.</p>
+</section>
+
+<section class="wrap pb-5">
+  <div class="bento mt-0">
+    <article class="tile wide"><i class="bi bi-person-walking"></i><div><h3>Health worker</h3><p>Registers patients with consent, sets the working village, uploads photos and reads plain-language advice.</p></div></article>
+    <article class="tile wide pine"><i class="bi bi-heart-pulse"></i><div><h3>Eye doctor</h3><p>Opens a queue sorted by severity, compares photo and map, then agrees or records a different grade.</p></div></article>
+  </div>
+</section>
+
+<section class="wrap band">
+  <h2 class="display mb-4">What's inside</h2>
+  <div class="rows">
+    <div><h3>Patient register</h3><p>Search by name or phone, filter by village, and see each patient's screening history.</p></div>
+    <div><h3>Validated forms</h3><p>Consent is mandatory. Phone numbers, ages and diabetes duration are checked. Only JPEG or PNG photos of usable size are accepted.</p></div>
+    <div><h3>Screening result</h3><p>Grade 0 to 4, a traffic-light action, model agreement and a photo-to-map slider.</p></div>
+    <div><h3>Review queue</h3><p>Every referable case without a review, most severe first.</p></div>
+    <div><h3>Dashboard</h3><p>Patients, eyes screened, referable cases, cases waiting and the spread of grades.</p></div>
+    <div><h3>Administration</h3><p>Manage villages, patients, screenings, users, groups and access requests.</p></div>
+  </div>
+</section>
+{% endblock %}

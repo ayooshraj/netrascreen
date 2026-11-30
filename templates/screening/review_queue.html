@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Review queue{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div><h1>Review queue</h1><p>Referable cases, most severe first.</p></div>
+</div>
+
+<div class="surface overflow-hidden mb-4">
+  {% if pending %}
+  <div class="table-responsive">
+  <table class="table-modern">
+    <thead><tr><th>Patient</th><th>Village</th><th>AI grade</th><th>Agreement</th><th></th></tr></thead>
+    <tbody>
+    {% for pred in pending %}
+      <tr>
+        <td><a class="row-link" href="{{ pred.screening.get_absolute_url }}">{{ pred.screening.patient.name }}</a><div class="muted small">{{ pred.screening.get_eye_display }}</div></td>
+        <td>{{ pred.screening.patient.village.name }}</td>
+        <td>{% include "partials/_risk_pill.html" %} <span class="muted small ms-1">{{ pred.grade }} · {{ pred.get_grade_display }}</span></td>
+        <td>{{ pred.confidence_pct }}%</td>
+        <td class="text-end"><a class="btn btn-brand btn-sm" href="{% url 'screening:review' pred.pk %}">Review</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+    <div class="empty"><i class="bi bi-check2-all"></i>All caught up. No cases are waiting.</div>
+  {% endif %}
+</div>
+
+{% if done %}
+<h2 class="section-title mb-3">Recently reviewed</h2>
+<div class="surface overflow-hidden">
+  <table class="table-modern">
+    <tbody>
+    {% for r in done %}
+      <tr>
+        <td><a class="row-link" href="{{ r.prediction.screening.get_absolute_url }}">{{ r.prediction.screening.patient.name }}</a></td>
+        <td>{% if r.agrees %}<span class="pill pill-green">Agreed</span>{% else %}<span class="pill pill-amber">Changed to {{ r.final_grade }}</span>{% endif %}</td>
+        <td class="muted">{{ r.doctor.first_name|default:r.doctor.username }} · {{ r.reviewed_at|timesince }} ago</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

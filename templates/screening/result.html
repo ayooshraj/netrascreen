@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Result · {{ screening.patient.name }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Screening result</h1>
+    <p><a class="row-link" href="{{ screening.patient.get_absolute_url }}">{{ screening.patient.name }}</a> · {{ screening.get_eye_display }} · {{ screening.captured_at|date:"d M Y, H:i" }}</p>
+  </div>
+  <div class="d-flex gap-2">
+    {% if perms.screening.add_screening %}<a class="btn btn-soft" href="{% url 'screening:new' screening.patient.pk %}"><i class="bi bi-plus-lg me-1"></i> Screen another eye</a>{% endif %}
+    <a class="btn btn-brand" href="{{ screening.patient.get_absolute_url }}">Back to patient</a>
+  </div>
+</div>
+
+{% if prediction.is_demo %}
+  <div class="demo-banner mb-4"><i class="bi bi-info-circle-fill me-1"></i> <strong>Demo mode.</strong> This grade and heatmap come from a placeholder, not a trained model. Do not use it for any real decision.</div>
+{% else %}
+  <div class="demo-banner mb-4"><i class="bi bi-info-circle-fill me-1"></i> <strong>Research prototype.</strong> The model was trained on a public dataset and is not clinically validated. Use it to decide who should see a doctor, and let the doctor confirm.</div>
+{% endif %}
+
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="surface surface-pad">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="section-title">What influenced the grade</h2>
+        <span class="pill pill-muted"><i class="bi bi-lightbulb"></i> Explanation</span>
+      </div>
+      <div class="compare">
+        <img src="{{ screening.image.url }}" alt="Original retinal photo">
+        <img class="top" id="blend-top" src="{{ prediction.heatmap.url }}" alt="Heatmap overlay of the regions that influenced the grade">
+        <div class="compare-tags"><span>Photo</span><span>Heatmap</span></div>
+      </div>
+      <div class="mt-3">
+        <label class="form-label small muted" for="blend">Blend: photo to heatmap</label>
+        <input type="range" class="slider" id="blend" min="0" max="100" value="70">
+      </div>
+      <p class="helptext mb-0">We hid small patches of the photo and measured how much the score fell. Warm areas matter most to the model. This shows what the model is sensitive to, not where the disease is, and in advanced disease the evidence is spread out, so the map can be faint.</p>
+    </div>
+  </div>
+
+  <div class="col-lg-5 d-grid gap-4 align-content-start">
+    <div class="surface surface-pad">
+      <div class="d-flex gap-4 align-items-center">
+        <div class="ring {{ prediction.risk.level }}" style="--pct:{{ prediction.confidence_pct }}">
+          <div><div><div class="g">{{ prediction.grade }}</div><small>of 4</small></div></div>
+        </div>
+        <div>
+          {% with pred=prediction %}{% include "partials/_risk_pill.html" %}{% endwith %}
+          <h2 class="h4 mt-2 mb-1">{{ prediction.get_grade_display }}</h2>
+          <div class="muted small" title="Five independent models each grade the photo. This is the share that agree.">Model agreement {{ prediction.confidence_pct }}%</div>
+          <div class="meter mt-2" style="width:150px"><span style="width:{{ prediction.confidence_pct }}%"></span></div>
+        </div>
+      </div>
+      <hr>
+      <h3 class="h6">What to do</h3>
+      <p class="mb-0">{{ prediction.risk.advice }}</p>
+    </div>
+
+    <div class="surface surface-pad">
+      <h2 class="section-title mb-3">Doctor review</h2>
+      {% if review %}
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="pill {% if review.agrees %}pill-green{% else %}pill-amber{% endif %}">
+            <i class="bi {% if review.agrees %}bi-check-circle-fill{% else %}bi-pencil-fill{% endif %}"></i>
+            {% if review.agrees %}Agreed with AI{% else %}Grade changed to {{ review.final_grade }}{% endif %}
+          </span>
+        </div>
+        <div class="muted small">By {{ review.doctor.first_name|default:review.doctor.username }} on {{ review.reviewed_at|date:"d M Y" }}</div>
+        {% if review.notes %}<p class="mt-2 mb-0">{{ review.notes }}</p>{% endif %}
+      {% elif prediction.referable %}
+        <p class="muted">Waiting for an ophthalmologist to confirm this referral.</p>
+        {% if perms.screening.add_review %}<a class="btn btn-brand" href="{% url 'screening:review' prediction.pk %}">Review this case</a>{% endif %}
+      {% else %}
+        <p class="muted mb-0">Not referable, so no doctor review is required.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

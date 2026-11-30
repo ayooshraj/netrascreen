@@ -1,0 +1,22 @@
+{% extends "site.html" %}
+{% block title %}Sign in{% endblock %}
+
+{% block content %}
+<div class="wrap auth-split">
+  <aside class="auth-aside">
+    <div><h2 class="display">Welcome back.</h2><p>Pick up where your last screening camp ended.</p></div>
+    <p class="mb-0"><i class="bi bi-shield-lock"></i> For authorised health workers and doctors only.</p>
+  </aside>
+  <div class="surface auth-card">
+    <h1 class="h3 mb-1">Staff sign in</h1>
+    <p class="muted mb-4">No account? <a href="{% url 'pages:request_access' %}">Request access</a>.</p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors.0 }}</div>{% endif %}
+      {% for field in form %}{% include "partials/_field.html" %}{% endfor %}
+      <button class="btn btn-brand btn-xl w-100 mt-2" type="submit">Sign in</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

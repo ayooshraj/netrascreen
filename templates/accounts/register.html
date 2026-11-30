@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Add staff account{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div><h1>Add staff account</h1><p>Create a login and assign a role. Roles control what each person can do.</p></div>
+</div>
+<div class="surface surface-pad" style="max-width:640px">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% for field in form %}{% include "partials/_field.html" %}{% endfor %}
+    <button class="btn btn-brand" type="submit"><i class="bi bi-person-plus-fill me-1"></i> Create account</button>
+  </form>
+</div>
+{% endblock %}

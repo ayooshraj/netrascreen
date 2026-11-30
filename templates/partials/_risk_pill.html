@@ -1,0 +1,4 @@
+<span class="pill pill-{{ pred.risk.level }}">
+  <i class="bi {% if pred.risk.level == 'green' %}bi-check-circle-fill{% elif pred.risk.level == 'amber' %}bi-exclamation-triangle-fill{% else %}bi-hospital-fill{% endif %}"></i>
+  {{ pred.risk.title }}
+</span>

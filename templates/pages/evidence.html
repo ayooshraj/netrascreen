@@ -1,0 +1,45 @@
+{% extends "site.html" %}
+{% block title %}Evidence{% endblock %}
+
+{% block content %}
+<section class="wrap page-hero">
+  <span class="kicker">Evidence</span>
+  <h1 class="display">The numbers, <em>including</em> the weak ones.</h1>
+  <p class="lede mt-4">The model is an open five-network EfficientNet-B0 ensemble (MIT licence) by senanurcetin, trained on the APTOS 2019 dataset. We did not train it.</p>
+</section>
+
+<section class="wrap pb-5">
+  <h2 class="display mb-3">Our check: 37 photos</h2>
+  <div class="rows mb-5">
+    <div><h3>Referable cases caught</h3><p>20 of 21 (sensitivity 0.95)</p></div>
+    <div><h3>Non-referable cases correctly not referred</h3><p>11 of 16 (specificity 0.69)</p></div>
+    <div><h3>Healthy eyes graded healthy</h3><p>8 of 8</p></div>
+    <div><h3>Grade within one step</h3><p>92%. Exact match 59%.</p></div>
+  </div>
+
+  <h3 class="h5">Where the grades went</h3>
+  <p class="muted">Rows are the dataset's grade, columns are the model's grade. Shaded cells are exact matches.</p>
+  <div class="surface overflow-hidden"><div class="table-responsive">
+    <table class="table-modern matrix">
+      <thead><tr><th>True \ Model</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+      <tbody>
+        <tr><th>0</th><td class="hit">8</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th>1</th><td>0</td><td class="hit">3</td><td>5</td><td>0</td><td>0</td></tr>
+        <tr><th>2</th><td>1</td><td>0</td><td class="hit">7</td><td>0</td><td>0</td></tr>
+        <tr><th>3</th><td>0</td><td>0</td><td>2</td><td class="hit">2</td><td>1</td></tr>
+        <tr><th>4</th><td>0</td><td>0</td><td>2</td><td>4</td><td class="hit">2</td></tr>
+      </tbody>
+    </table>
+  </div></div>
+</section>
+
+<section class="wrap band split">
+  <div><span class="kicker">Model author's results</span><h2 class="display">It travels unevenly.</h2></div>
+  <div class="rows">
+    <div><h3>APTOS test set</h3><p>Referable sensitivity 0.956, specificity 0.917.</p></div>
+    <div><h3>IDRiD (India, unseen)</h3><p>Referable sensitivity 0.885, specificity 0.987.</p></div>
+    <div><h3>Messidor-2 (France, unseen)</h3><p>Referable sensitivity 0.328. Many moderate cases were missed, so performance must be checked locally before any real use.</p></div>
+    <div><h3>Read with care</h3><p>Our 37 photos are few and may overlap training data. Nothing here is clinical validation. Source: the model card on <a href="https://huggingface.co/senanurcetin/aptos-retinopathy-grader" rel="noopener" target="_blank">Hugging Face</a>.</p></div>
+  </div>
+</section>
+{% endblock %}

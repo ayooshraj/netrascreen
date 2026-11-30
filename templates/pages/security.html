@@ -1,0 +1,32 @@
+{% extends "site.html" %}
+{% block title %}Trust and privacy{% endblock %}
+
+{% block content %}
+<section class="wrap page-hero">
+  <span class="kicker">Trust &amp; privacy</span>
+  <h1 class="display">Health data deserves <em>restraint</em>.</h1>
+  <p class="lede mt-4">What the prototype protects today, and what it still needs before real patients.</p>
+</section>
+
+<section class="wrap pb-5 split">
+  <h2 class="display">In place</h2>
+  <div class="rows">
+    <div><h3>Consent first</h3><p>A patient cannot be registered without recorded consent.</p></div>
+    <div><h3>Role-based access</h3><p>Django groups and permissions decide who can register, screen and review.</p></div>
+    <div><h3>No open sign-up</h3><p>Visitors can only request access. An administrator creates accounts.</p></div>
+    <div><h3>Passwords</h3><p>Stored as salted hashes by Django, never as plain text.</p></div>
+    <div><h3>Forms</h3><p>Every submission is protected by a CSRF token and validated on the server.</p></div>
+    <div><h3>Sessions</h3><p>Sign-ins expire after eight hours, about one working shift.</p></div>
+  </div>
+</section>
+
+<section class="wrap band split">
+  <h2 class="display">Not yet</h2>
+  <div class="rows">
+    <div><h3>Hosting</h3><p>It runs locally. HTTPS and hardened production settings are required before deployment.</p></div>
+    <div><h3>Private images</h3><p>In development, an uploaded photo can be opened by anyone who knows its web address. It needs permission-checked delivery.</p></div>
+    <div><h3>Encryption and audit</h3><p>No encryption at rest and no access log yet.</p></div>
+    <div><h3>Regulation</h3><p>No clinical validation or regulatory clearance.</p></div>
+  </div>
+</section>
+{% endblock %}

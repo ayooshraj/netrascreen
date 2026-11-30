@@ -1,0 +1,23 @@
+{% extends "site.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+<section class="wrap page-hero">
+  <span class="kicker">About</span>
+  <h1 class="display"><em>Netra</em> means eye.</h1>
+  <p class="lede mt-4">NetraScreen is a student project exploring explainable AI for diabetic retinopathy screening in rural India, built with Django.</p>
+</section>
+
+<section class="wrap band split">
+  <h2 class="display">Why it matters</h2>
+  <div class="rows">
+    <div><h3>Silent damage</h3><p>Diabetic retinopathy often has no symptoms until vision is already affected.</p></div>
+    <div><h3>Distance</h3><p>Eye specialists are concentrated in towns and cities.</p></div>
+    <div><h3>Trust</h3><p>A bare score is hard to act on. Showing what influenced it, and its limits, helps people question it.</p></div>
+  </div>
+</section>
+
+<section class="wrap pb-5">
+  <div class="cta"><h2 class="display mb-0">Want to try it?</h2><a class="btn btn-brand btn-xl" href="{% url 'pages:request_access' %}">Request access</a></div>
+</section>
+{% endblock %}

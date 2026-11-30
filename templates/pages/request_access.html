@@ -1,0 +1,23 @@
+{% extends "site.html" %}
+{% block title %}Request access{% endblock %}
+
+{% block content %}
+<div class="wrap auth-split">
+  <aside class="auth-aside">
+    <div><h1 class="display h1-sm" style="font-size:clamp(2.6rem,5vw,4rem)">Request access.</h1>
+    <p>Patient records are sensitive, so accounts are never created automatically.</p></div>
+    <ol class="ps-3 mb-0"><li>You send your details.</li><li>An administrator checks them.</li><li>Your staff account is created with the right role.</li></ol>
+  </aside>
+  <div class="surface auth-card">
+    {% if sent %}
+      <div class="empty"><i class="bi bi-envelope-check"></i><h2 class="h4">Request received</h2><p>An administrator will review it.</p><a class="btn btn-brand" href="{% url 'pages:home' %}">Back to home</a></div>
+    {% else %}
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}{% include "partials/_field.html" %}{% endfor %}
+        <button class="btn btn-brand btn-xl w-100" type="submit">Send request</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

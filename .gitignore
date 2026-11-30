@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Local data and secrets
+db.sqlite3
+media/
+demo_images/
+.env
+
+# Large model files (restore with: python manage.py fetch_model)
+screening/ml/weights/*.onnx
+screening/ml/weights/*.part
+
+# Personal and course documents
+report/
+*.pdf
+.claude/

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Review case{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div><h1>Review case</h1><p>{{ prediction.screening.patient.name }} · {{ prediction.screening.get_eye_display }} · {{ prediction.screening.patient.village.name }}</p></div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <div class="surface surface-pad">
+      <div class="compare mb-3">
+        <img src="{{ prediction.screening.image.url }}" alt="Original retinal photo">
+        <img class="top" id="blend-top" src="{{ prediction.heatmap.url }}" alt="Heatmap overlay">
+        <div class="compare-tags"><span>Photo</span><span>Heatmap</span></div>
+      </div>
+      <input type="range" class="slider" id="blend" min="0" max="100" value="60" aria-label="Blend photo to heatmap">
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="surface surface-pad mb-4">
+      <div class="d-flex align-items-center gap-3">
+        <div class="ring {{ prediction.risk.level }}" style="--pct:{{ prediction.confidence_pct }};width:96px;height:96px"><div style="width:76px;height:76px"><div><div class="g" style="font-size:1.7rem">{{ prediction.grade }}</div></div></div></div>
+        <div>
+          <div class="muted small">AI grade</div>
+          <div class="h5 mb-1">{{ prediction.get_grade_display }}</div>
+          <div class="muted small">Model agreement {{ prediction.confidence_pct }}%</div>
+        </div>
+      </div>
+    </div>
+    <div class="surface surface-pad">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+        {% for field in form %}{% include "partials/_field.html" %}{% endfor %}
+        <div class="d-flex gap-2">
+          <button class="btn btn-brand" type="submit"><i class="bi bi-check2-circle me-1"></i> Save review</button>
+          <a class="btn btn-soft" href="{% url 'screening:review_queue' %}">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
