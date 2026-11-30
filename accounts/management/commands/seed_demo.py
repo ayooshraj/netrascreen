@@ -17,7 +17,7 @@ class Command(BaseCommand):
         for name, district, state in [
             ("Rampur", "Sitapur", "Uttar Pradesh"),
             ("Kheda", "Barmer", "Rajasthan"),
-            ("Badlapur", "Nashik", "Maharashtra"),
+            ("Sonpur", "Nashik", "Maharashtra"),
             ("Sundarpur", "Purulia", "West Bengal"),
         ]:
             villages[name], _ = Village.objects.get_or_create(name=name, district=district, defaults={"state": state})
@@ -38,7 +38,7 @@ class Command(BaseCommand):
             ("Kamla Devi", 58, "F", 12, "Rampur"),
             ("Ramesh Yadav", 49, "M", 7, "Rampur"),
             ("Sita Bai", 63, "F", 15, "Kheda"),
-            ("Mohan Patil", 55, "M", 9, "Badlapur"),
+            ("Mohan Patil", 55, "M", 9, "Sonpur"),
             ("Anita Mondal", 46, "F", 4, "Sundarpur"),
         ]:
             Patient.objects.get_or_create(
