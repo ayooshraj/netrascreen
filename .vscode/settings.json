@@ -3,7 +3,9 @@
   "python.terminal.activateEnvironment": true,
   "files.exclude": {
     "**/__pycache__": true,
-    "**/.DS_Store": true
+    "**/.DS_Store": true,
+    ".venv": true,
+    ".vscode": true
   },
   "emmet.includeLanguages": { "django-html": "html" }
 }

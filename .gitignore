@@ -13,8 +13,3 @@ demo_images/
 # Large model files (restore with: python manage.py fetch_model)
 screening/ml/weights/*.onnx
 screening/ml/weights/*.part
-
-# Personal and course documents
-report/
-*.pdf
-.claude/

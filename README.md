@@ -52,6 +52,18 @@ On Windows, use `py -m venv .venv` and replace `.venv/bin/` with `.venv\Scripts\
 2. Press **Cmd+Shift+B** (Windows: Ctrl+Shift+B) to start the server.
 3. Open <http://localhost:8431>.
 
+## View the database
+
+The data is stored in `db.sqlite3`, created by `migrate`. It is a binary file, so a text editor cannot show it.
+
+- In VS Code, install the **SQLite Viewer** extension, then click `db.sqlite3`.
+- Or use the terminal:
+
+```bash
+sqlite3 db.sqlite3 ".tables"
+sqlite3 -header -column db.sqlite3 "SELECT id, name, age, village_id FROM patients_patient;"
+```
+
 ## Tests
 
 ```bash
